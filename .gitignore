@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Secrets — NEVER commit real credentials
+.env
+
+# Config with personal data (resume_summary contains real resume text)
+config.yaml
+
+# Resumes / personal documents
+*.pdf
+
+# Local machine settings
+.claude/
+
+# Data (gitignoring DB but keeping dir)
+data/*.db
+data/*.csv
+data/*.json
+data/*.md
+
+# Test & runtime artifacts
+.pytest_cache/
+logs/
+
+# Playwright profiles (contain login cookies/sessions)
+profiles/
+
+# IDE
+.vscode/
+.idea/

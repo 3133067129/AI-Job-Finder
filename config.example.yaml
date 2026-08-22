@@ -1,0 +1,39 @@
+# 复制此文件为 config.yaml 并按需修改。
+# 注意：config.yaml 已被 .gitignore 忽略（其中 resume_summary 包含个人简历，切勿提交）。
+scraper:
+  headless: false
+  max_pages: 3
+  delay_min: 3
+  delay_max: 8
+  browser_channel: msedge
+  api_mode: "web"  # "web" = Playwright browser | "api" = direct HTTP (faster, bypasses JS anti-bot)
+  # ── P3: Oxylabs datacenter proxy (IP rotation) ──
+  # dc = datacenter. For residential IPs use pr.oxylabs.io:7777
+  # proxy: "http://user-<your-username>-country-US:<your-password>@dc.oxylabs.io:8000"
+  # ── 无人值守稳定化: 自适应冷却退避 / 节奏保护 ──
+  cooldown_base: 45        # code-37 首次冷却秒数（指数翻倍至 cap）
+  cooldown_cap: 600        # 冷却上限；达到后仍失败 → 优雅停止并保留已抓数据
+  cooldown_max_retries: 6  # 连续失败上限（超过 → 优雅停止，不抛异常）
+  cooldown_pages: 5        # --all 每 N 页强制休息 (0=关闭)
+  cooldown_rest_min: 60    # 强制休息时长范围(秒)
+  cooldown_rest_max: 120
+  cooldown_auto_rerun: true     # 冷却耗尽后自动重跑
+  cooldown_max_rounds: 2        # 最多重跑轮数（0=不重跑）
+  cooldown_rerun_wait_min: 300  # 重跑间隔范围(秒)
+  cooldown_rerun_wait_max: 600
+analyzer:
+  provider: deepseek
+  model: deepseek-v4-pro
+  max_concurrent: 3
+  max_retries: 3
+  cache_results: true
+user_profile:
+  skills:
+  - Python
+  - Excel
+  target_roles:
+  - 外贸业务员
+  expected_salary: 4k-8k
+  preferred_cities:
+  - 合肥
+  resume_summary: ''   # 用 import-resume 命令自动填入
